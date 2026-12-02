@@ -97,10 +97,6 @@ function updateArtistDistribution(data) {
                 width: 3 
             }
         },
-        domain: {
-         x: [0, 0.68],
-         y: [0.05, 0.95]
-        },
         textinfo: "label",
         hoverinfo: "value",
         textposition: "inside",
