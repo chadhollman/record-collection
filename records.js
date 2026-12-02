@@ -131,22 +131,33 @@ function updateArtistDistribution(data) {
         t: 50,
         b: 50
     },
-
-    annotations: [{
-        x: 0.83,
-        y: 0.5,
+annotations: [
+    {
+        x: 0.90,
+        y: 0.54,
         xref: 'paper',
         yref: 'paper',
-        text: `<b>RECORDS IN COLLECTION</b><br>
-               <span style="font-size:55px">${data.length.toLocaleString()}</span>`,
+        text: '<b>RECORDS IN COLLECTION</b>',
         showarrow: false,
-        align: 'center',
+        xanchor: 'center',
         font: {
-            size: 20,
+            size: 17,
             color: 'white'
         }
-    }]
-};
-
+    },
+    {
+        x: 0.90,
+        y: 0.44,
+        xref: 'paper',
+        yref: 'paper',
+        text: `<b>${data.length.toLocaleString()}</b>`,
+        showarrow: false,
+        xanchor: 'center',
+        font: {
+            size: 50,
+            color: 'white'
+        }
+    }
+]
 Plotly.newPlot("distribution", distributionData, distributionLayout);
 };
