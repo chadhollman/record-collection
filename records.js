@@ -25,8 +25,8 @@ d3.json("recordcollection.json").then(data => {
 });
 
 // Function to update charts based on selected artist
-const pallette = ["#253D93", "#8390FA", "#FAC748", "#F78DAD", "#F9E9EC", "D2F1E4", "FF5964", "645E9D", "EFABFF", "B1E7B9", "78C3E3", "344966", 
-                   "E6AACE", "F0F4EF", "BFCC94", "FFD275", "E8AE68", "A57F60", "E3A587", "DB5A42", "35A7FF", "F19953", "A167A5", "E66070", "00D9C0"];
+const pallette = ["#253D93", "#8390FA", "#FAC748", "#F78DAD", "#F9E9EC", "#D2F1E4", "#FF5964", "#645E9D", "#EFABFF", "#B1E7B9", "78C3E3", "344966", 
+                   "E6AACE", "#F0F4EF", "BFCC94", "FFD275", "E8AE68", "A57F60", "E3A587", "DB5A42", "35A7FF", "F19953", "A167A5", "E66070", "00D9C0"];
 function updateCharts(artist, data) {
     const artistRecords = data
         .filter(d => d.Artist === artist)
@@ -97,6 +97,10 @@ function updateArtistDistribution(data) {
                 width: 3 
             }
         },
+        domain: {
+         x: [0, 0.68],
+         y: [0.05, 0.95]
+        },
         textinfo: "label",
         hoverinfo: "value",
         textposition: "inside",
@@ -123,24 +127,26 @@ function updateArtistDistribution(data) {
 
     margin: {
         l: 50,
-        r: 250,
+        r: 50,
         t: 50,
         b: 50
     },
 
     annotations: [{
-        x: 1.05,
+        x: 0.83,
         y: 0.5,
         xref: 'paper',
         yref: 'paper',
-        text: `<b>Records in Collection</b><br><span style="font-size:50px">${data.length.toLocaleString()}</span>`,
+        text: `<b>RECORDS IN COLLECTION</b><br>
+               <span style="font-size:55px">${data.length.toLocaleString()}</span>`,
         showarrow: false,
         align: 'center',
         font: {
-            size: 25,
+            size: 20,
             color: 'white'
         }
     }]
 };
-    Plotly.newPlot("distribution", distributionData, distributionLayout);
+
+Plotly.newPlot("distribution", distributionData, distributionLayout);
 };
