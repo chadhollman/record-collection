@@ -108,23 +108,39 @@ function updateArtistDistribution(data) {
             }
         }
     }];
-    const distributionLayout = {
-        width: 1295,
-        height: 900,
-        paper_bgcolor: 'rgba(0,0,0,0)', 
-        plot_bgcolor: 'rgba(0,0,0,0)', 
-        showlegend: false,
-        hoverlabel: {
-            font: {
-                size: 25
-            }
-        },
-        margin: {
-            l: 50,
-            r: 50,
-            t: 50,
-            b: 50  
-        },
-    };
+  const distributionLayout = {
+    width: 1295,
+    height: 900,
+    paper_bgcolor: 'rgba(0,0,0,0)',
+    plot_bgcolor: 'rgba(0,0,0,0)',
+    showlegend: false,
+
+    hoverlabel: {
+        font: {
+            size: 25
+        }
+    },
+
+    margin: {
+        l: 50,
+        r: 250,
+        t: 50,
+        b: 50
+    },
+
+    annotations: [{
+        x: 1.05,
+        y: 0.5,
+        xref: 'paper',
+        yref: 'paper',
+        text: `<b>Records in Collection</b><br><span style="font-size:50px">${data.length.toLocaleString()}</span>`,
+        showarrow: false,
+        align: 'center',
+        font: {
+            size: 25,
+            color: 'white'
+        }
+    }]
+};
     Plotly.newPlot("distribution", distributionData, distributionLayout);
 };
