@@ -113,8 +113,8 @@ function updateArtistDistribution(data) {
         }
     }];
   const distributionLayout = {
-    width: 1295,
-    height: 900,
+    autosize: true,
+    height: 750,
     paper_bgcolor: 'rgba(0,0,0,0)',
     plot_bgcolor: 'rgba(0,0,0,0)',
     showlegend: false,
@@ -126,38 +126,21 @@ function updateArtistDistribution(data) {
     },
 
     margin: {
-        l: 50,
-        r: 50,
-        t: 50,
-        b: 50
-    },
-annotations: [
-    {
-        x: 0.90,
-        y: 0.54,
-        xref: 'paper',
-        yref: 'paper',
-        text: '<b>RECORDS IN COLLECTION</b>',
-        showarrow: false,
-        xanchor: 'center',
-        font: {
-            size: 17,
-            color: 'white'
-        }
-    },
-    {
-        x: 0.90,
-        y: 0.44,
-        xref: 'paper',
-        yref: 'paper',
-        text: `<b>${data.length.toLocaleString()}</b>`,
-        showarrow: false,
-        xanchor: 'center',
-        font: {
-            size: 50,
-            color: 'white'
-        }
+        l: 20,
+        r: 20,
+        t: 20,
+        b: 20
     }
-]
-Plotly.newPlot("distribution", distributionData, distributionLayout);
 };
+
+// Update total collection count
+document.getElementById("totalRecords").textContent =
+    data.length.toLocaleString();
+
+// Render doughnut chart
+Plotly.newPlot(
+    "distribution",
+    distributionData,
+    distributionLayout,
+    { responsive: true }
+);
