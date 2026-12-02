@@ -17,32 +17,9 @@
     }
 
   body {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-  background-color: #0d0d12;
-  /* Vibrant, high-contrast "acid" mesh gradients */
-  background-image: 
-    radial-gradient(at 15% 20%, #ccff00 0px, transparent 50%),
-    radial-gradient(at 85% 15%, #ff007f 0px, transparent 55%),
-    radial-gradient(at 75% 85%, #7000ff 0px, transparent 50%),
-    radial-gradient(at 20% 80%, #00f0ff 0px, transparent 50%);
-}
-
-.body::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  
-  /* Inline SVG fractal noise */
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://w3.org id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-  
-  /* Pushes the grain into a gritty, Xerox-like acid aesthetic */
-  filter: contrast(250%) brightness(150%);
-  mix-blend-mode: overlay;
-  opacity: 0.45;
+    background: linear-gradient(to right, #77b1eb, rgb(236, 219, 142));
+    min-height: 100vh;
+    margin: 0;
 }
 
     h1 {
