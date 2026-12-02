@@ -98,7 +98,7 @@ function updateArtistDistribution(data) {
             }
         },
         domain: {
-         x: [0, 0.68],
+         x: [0, 0.62],
          y: [0.05, 0.95]
         },
         textinfo: "label",
